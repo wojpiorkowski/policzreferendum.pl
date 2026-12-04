@@ -28,28 +28,73 @@ const citiesData = {
   "Olsztyn": { u2025: 126500, v2024: 62900 }
 };
 
-// Dane historyczne lokalne w Polsce
+// Dane historyczne lokalne w Polsce (źródło od 2026: archiwum PKW, wybory.gov.pl/referendum_lokalne_2024_2029)
+const LOCAL_HISTORY_PAGE = 20; // ile wierszy tabeli lokalnej pokazywać przed kliknięciem "Pokaż więcej"
 const localHistoryData = [
-  { lp: 1, miejsce: "Gmina Kosakowo", data: "04.01.2026", przedmiot: "Odwołanie wójta (E. Wendt)", frekwencja: "27,28%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 2, miejsce: "Miasto Cieszyn", data: "07.12.2025", przedmiot: "Odwołanie burmistrz (G. Staszkiewicz)", frekwencja: "18,60%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 3, miejsce: "Miasto Cieszyn", data: "07.12.2025", przedmiot: "Odwołanie rady miejskiej", frekwencja: "18,60%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 4, miejsce: "Gmina Jeleśnia", data: "07.12.2025", przedmiot: "Odwołanie wójt (A. Wasilewskiej)", frekwencja: "14,20%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 5, miejsce: "Gmina Barciany", data: "07.12.2025", przedmiot: "Odwołanie wójt (M. Kamińskiej)", frekwencja: "19,35%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 6, miejsce: "Gmina Malechowo", data: "26.10.2025", przedmiot: "Odwołanie rady gminy", frekwencja: "15,00%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 7, miejsce: "Miasto Zabrze", data: "11.05.2025", przedmiot: "Odwołanie prezydent (A. Rupniewskiej)", frekwencja: "25,00%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano prezydenta", status: "success" },
-  { lp: 8, miejsce: "Miasto Zabrze", data: "11.05.2025", przedmiot: "Odwołanie rady miasta", frekwencja: "24,80%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (brakło 498 głosów)", status: "fail" },
-  { lp: 9, miejsce: "Gmina Głubczyce", data: "27.04.2025", przedmiot: "Budowa elektrowni wiatrowych", frekwencja: "25,02%", prog: "30% uprawnionych", wynik: "Nieważne (większość była przeciw)", status: "fail" },
-  { lp: 10, miejsce: "Podkowa Leśna", data: "01.10.2023", przedmiot: "Rewitalizacja stawu w Parku Miejskim", frekwencja: "41,35%", prog: "30% uprawnionych", wynik: "Ważne / Wynik rozstrzygający (TAK)", status: "success" },
-  { lp: 11, miejsce: "Bielsko-Biała", data: "16.04.2023", przedmiot: "Budowa spalarni / Ograniczenie ruchu", frekwencja: "28,44%", prog: "30% uprawnionych", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 12, miejsce: "Murowana Goślina", data: "02.10.2022", przedmiot: "Odwołanie burmistrza (D. Szmyyt)", frekwencja: "34,40%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano burmistrza", status: "success" },
-  { lp: 13, miejsce: "Murowana Goślina", data: "02.10.2022", przedmiot: "Odwołanie rady miejskiej", frekwencja: "34,00%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano radę", status: "success" },
-  { lp: 14, miejsce: "Nowy Sącz", data: "24.07.2022", przedmiot: "Budowa spalarni odpadów", frekwencja: "7,53%", prog: "30% uprawnionych", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 15, miejsce: "Konstancin-Jeziorna", data: "22.05.2022", przedmiot: "Odwołanie burmistrza i rady", frekwencja: "16,39%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 16, miejsce: "Józefów nad Wisłą", data: "13.02.2022", przedmiot: "Odwołanie burmistrza", frekwencja: "21,80%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 17, miejsce: "Milanówek", data: "23.01.2022", przedmiot: "Odwołanie burmistrza (P. Remiszewskiego)", frekwencja: "19,34%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 18, miejsce: "Gmina Radłów", data: "16.01.2022", przedmiot: "Odwołanie burmistrza", frekwencja: "17,52%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
-  { lp: 19, miejsce: "Sulmierzyce", data: "23.05.2021", przedmiot: "Odwołanie wójta", frekwencja: "43,42%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano wójta", status: "success" },
-  { lp: 20, miejsce: "Gmina Słupno", data: "23.05.2021", przedmiot: "Odwołanie wójta", frekwencja: "34,69%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano wójta", status: "success" }
+  { lp: 1, miejsce: "Gmina Miastko", data: "29.11.2026", przedmiot: "Odwołanie burmistrza (J. Wójtowicza)", frekwencja: "23,92%", prog: "3/5 uczestników wyborów", wynik: "Ważne (burmistrz odwołany)", status: "success" },
+  { lp: 2, miejsce: "Gmina Miastko", data: "29.11.2026", przedmiot: "Odwołanie rady miejskiej", frekwencja: "23,98%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 3, miejsce: "Gmina Liszki", data: "29.11.2026", przedmiot: "Odwołanie rady gminy", frekwencja: "15,93%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 4, miejsce: "Gmina Lisia Góra", data: "22.11.2026", przedmiot: "Odwołanie wójta", frekwencja: "17,51%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 5, miejsce: "Gmina Lisia Góra", data: "22.11.2026", przedmiot: "Odwołanie rady gminy", frekwencja: "17,51%", prog: "3/5 uczestników wyborów", wynik: "Ważne (rada odwołana)", status: "success" },
+  { lp: 6, miejsce: "Miasto Sanok", data: "15.11.2026", przedmiot: "Odwołanie burmistrza (T. Matuszewskiego)", frekwencja: "10,80%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 7, miejsce: "Miasto Częstochowa", data: "25.10.2026", przedmiot: "Odwołanie prezydenta (K. Matyjaszczyka)", frekwencja: "32,77%", prog: "3/5 uczestników wyborów", wynik: "Ważne (prezydent odwołany)", status: "success" },
+  { lp: 8, miejsce: "Miasto Częstochowa", data: "25.10.2026", przedmiot: "Odwołanie rady miasta", frekwencja: "32,76%", prog: "3/5 uczestników wyborów", wynik: "Ważne (rada odwołana)", status: "success" },
+  { lp: 9, miejsce: "Miasto Brzeg", data: "25.10.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "21,22%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 10, miejsce: "Gmina Pakosławice", data: "25.10.2026", przedmiot: "Odwołanie wójta", frekwencja: "22,88%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 11, miejsce: "Gmina Pakosławice", data: "25.10.2026", przedmiot: "Odwołanie rady gminy", frekwencja: "22,98%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 12, miejsce: "Gmina Olecko", data: "25.10.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "13,34%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 13, miejsce: "Gmina Podgórzyn", data: "25.10.2026", przedmiot: "Odwołanie wójta", frekwencja: "7,64%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 14, miejsce: "Gmina Rudziniec", data: "25.10.2026", przedmiot: "Odwołanie wójta", frekwencja: "14,69%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 15, miejsce: "Gmina Trąbki Wielkie", data: "18.10.2026", przedmiot: "Odwołanie wójta", frekwencja: "15,16%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 16, miejsce: "Gmina Szaflary", data: "04.10.2026", przedmiot: "Odwołanie wójta (R. Szkaradzińskiego)", frekwencja: "8,78%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 17, miejsce: "Miasto Rejowiec Fabryczny", data: "04.10.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "21,95%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 18, miejsce: "Gmina Poczesna", data: "27.09.2026", przedmiot: "Odwołanie wójta", frekwencja: "8,15%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 19, miejsce: "Gmina Radzyń Chełmiński", data: "20.09.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "31,42%", prog: "3/5 uczestników wyborów", wynik: "Ważne (burmistrz odwołany)", status: "success" },
+  { lp: 20, miejsce: "Gmina Łagów", data: "13.09.2026", przedmiot: "Odwołanie wójta", frekwencja: "29,22%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 21, miejsce: "Gmina Sochaczew", data: "06.09.2026", przedmiot: "Odwołanie wójta", frekwencja: "15,46%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 22, miejsce: "Powiat kolbuszowski", data: "30.08.2026", przedmiot: "Odwołanie rady powiatu", frekwencja: "18,92%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 23, miejsce: "Gmina Jedlińsk", data: "30.08.2026", przedmiot: "Odwołanie wójta", frekwencja: "24,17%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 24, miejsce: "Gmina Mszana Dolna", data: "16.08.2026", przedmiot: "Odwołanie wójta (M. Cichorza)", frekwencja: "34,72%", prog: "3/5 uczestników wyborów", wynik: "Ważne (wójt nieodwołany – większość przeciw)", status: "fail" },
+  { lp: 25, miejsce: "Gmina Mszana Dolna", data: "16.08.2026", przedmiot: "Odwołanie rady gminy", frekwencja: "34,69%", prog: "3/5 uczestników wyborów", wynik: "Ważne (rada odwołana)", status: "success" },
+  { lp: 26, miejsce: "Gmina Działoszyce", data: "19.07.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "13,31%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 27, miejsce: "Gmina Działoszyce", data: "19.07.2026", przedmiot: "Odwołanie rady miejskiej", frekwencja: "13,34%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 28, miejsce: "Gmina Witnica", data: "12.07.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "11,69%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 29, miejsce: "Miasto Pszów", data: "21.06.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "12,66%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 30, miejsce: "Miasto Pszów", data: "21.06.2026", przedmiot: "Odwołanie rady miejskiej", frekwencja: "12,66%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 31, miejsce: "Gmina Górno", data: "21.06.2026", przedmiot: "Odwołanie rady gminy", frekwencja: "33,03%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 32, miejsce: "Gmina Wilczęta", data: "14.06.2026", przedmiot: "Odwołanie wójta", frekwencja: "9,93%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 33, miejsce: "Miasto Pionki", data: "31.05.2026", przedmiot: "Odwołanie burmistrza", frekwencja: "9,53%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 34, miejsce: "Gmina Krzyż Wielkopolski", data: "31.05.2026", przedmiot: "Odwołanie burmistrz (M. Kubiak)", frekwencja: "25,58%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 35, miejsce: "Miasto Kraków", data: "24.05.2026", przedmiot: "Odwołanie prezydenta (A. Miszalskiego)", frekwencja: "29,99%", prog: "3/5 uczestników wyborów", wynik: "Ważne (prezydent odwołany)", status: "success" },
+  { lp: 36, miejsce: "Miasto Kraków", data: "24.05.2026", przedmiot: "Odwołanie rady miasta", frekwencja: "29,97%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 37, miejsce: "Miasto Ciechocinek", data: "24.05.2026", przedmiot: "Odwołanie burmistrza (J. Jucewicza)", frekwencja: "26,46%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 38, miejsce: "Gmina Sobótka", data: "26.04.2026", przedmiot: "Odwołanie burmistrza (M. Jarosza)", frekwencja: "30,23%", prog: "3/5 uczestników wyborów", wynik: "Ważne (burmistrz odwołany)", status: "success" },
+  { lp: 39, miejsce: "Gmina Sobótka", data: "26.04.2026", przedmiot: "Odwołanie rady miejskiej", frekwencja: "30,22%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 40, miejsce: "Gmina Przechlewo", data: "19.04.2026", przedmiot: "Odwołanie wójta (A. Żmuda Trzebiatowskiego)", frekwencja: "24,43%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 41, miejsce: "Gmina Gniewkowo", data: "19.04.2026", przedmiot: "Odwołanie burmistrz (I. Wodniak-Kuraszewicz)", frekwencja: "14,43%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 42, miejsce: "Gmina Gniewkowo", data: "19.04.2026", przedmiot: "Odwołanie rady miejskiej", frekwencja: "14,43%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 43, miejsce: "Gmina Czaplinek", data: "29.03.2026", przedmiot: "Odwołanie burmistrz (K. Szlońskiej-Getki)", frekwencja: "10,82%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 44, miejsce: "Gmina Jemielno", data: "01.03.2026", przedmiot: "Odwołanie wójta (A. Hrebenyk)", frekwencja: "24,65%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 45, miejsce: "Gmina Kosakowo", data: "04.01.2026", przedmiot: "Odwołanie wójta (E. Wendt)", frekwencja: "27,28%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 46, miejsce: "Miasto Cieszyn", data: "07.12.2025", przedmiot: "Odwołanie burmistrz (G. Staszkiewicz)", frekwencja: "18,60%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 47, miejsce: "Miasto Cieszyn", data: "07.12.2025", przedmiot: "Odwołanie rady miejskiej", frekwencja: "18,60%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 48, miejsce: "Gmina Jeleśnia", data: "07.12.2025", przedmiot: "Odwołanie wójt (A. Wasilewskiej)", frekwencja: "14,20%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 49, miejsce: "Gmina Barciany", data: "07.12.2025", przedmiot: "Odwołanie wójt (M. Kamińskiej)", frekwencja: "19,35%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 50, miejsce: "Gmina Malechowo", data: "26.10.2025", przedmiot: "Odwołanie rady gminy", frekwencja: "15,00%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 51, miejsce: "Miasto Zabrze", data: "11.05.2025", przedmiot: "Odwołanie prezydent (A. Rupniewskiej)", frekwencja: "25,00%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano prezydenta", status: "success" },
+  { lp: 52, miejsce: "Miasto Zabrze", data: "11.05.2025", przedmiot: "Odwołanie rady miasta", frekwencja: "24,80%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (brakło 498 głosów)", status: "fail" },
+  { lp: 53, miejsce: "Gmina Głubczyce", data: "27.04.2025", przedmiot: "Budowa elektrowni wiatrowych", frekwencja: "25,02%", prog: "30% uprawnionych", wynik: "Nieważne (większość była przeciw)", status: "fail" },
+  { lp: 54, miejsce: "Podkowa Leśna", data: "01.10.2023", przedmiot: "Rewitalizacja stawu w Parku Miejskim", frekwencja: "41,35%", prog: "30% uprawnionych", wynik: "Ważne / Wynik rozstrzygający (TAK)", status: "success" },
+  { lp: 55, miejsce: "Bielsko-Biała", data: "16.04.2023", przedmiot: "Budowa spalarni / Ograniczenie ruchu", frekwencja: "28,44%", prog: "30% uprawnionych", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 56, miejsce: "Murowana Goślina", data: "02.10.2022", przedmiot: "Odwołanie burmistrza (D. Szmyyt)", frekwencja: "34,40%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano burmistrza", status: "success" },
+  { lp: 57, miejsce: "Murowana Goślina", data: "02.10.2022", przedmiot: "Odwołanie rady miejskiej", frekwencja: "34,00%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano radę", status: "success" },
+  { lp: 58, miejsce: "Nowy Sącz", data: "24.07.2022", przedmiot: "Budowa spalarni odpadów", frekwencja: "7,53%", prog: "30% uprawnionych", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 59, miejsce: "Konstancin-Jeziorna", data: "22.05.2022", przedmiot: "Odwołanie burmistrza i rady", frekwencja: "16,39%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 60, miejsce: "Józefów nad Wisłą", data: "13.02.2022", przedmiot: "Odwołanie burmistrza", frekwencja: "21,80%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 61, miejsce: "Milanówek", data: "23.01.2022", przedmiot: "Odwołanie burmistrza (P. Remiszewskiego)", frekwencja: "19,34%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 62, miejsce: "Gmina Radłów", data: "16.01.2022", przedmiot: "Odwołanie burmistrza", frekwencja: "17,52%", prog: "3/5 uczestników wyborów", wynik: "Nieważne (zbyt niska frekwencja)", status: "fail" },
+  { lp: 63, miejsce: "Sulmierzyce", data: "23.05.2021", przedmiot: "Odwołanie wójta", frekwencja: "43,42%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano wójta", status: "success" },
+  { lp: 64, miejsce: "Gmina Słupno", data: "23.05.2021", przedmiot: "Odwołanie wójta", frekwencja: "34,69%", prog: "3/5 uczestników wyborów", wynik: "Ważne / Odwołano wójta", status: "success" }
 ];
 
 // Dane historyczne ogólnokrajowe
@@ -145,6 +190,7 @@ export default function App() {
   const [scope, setScope] = useState('local'); // 'local' | 'national'
   const [showExternalComparison, setShowExternalComparison] = useState(false); // Sterowanie widocznością wyników zewnętrznych
   const [showPolishHistory, setShowPolishHistory] = useState(false); // Sterowanie widocznością wyników z Polski
+  const [showAllLocalHistory, setShowAllLocalHistory] = useState(false); // Tabela lokalna: pierwsze 20 wierszy lub wszystkie
   const [noThresholdMode, setNoThresholdMode] = useState(false); // Tryb bezprogowy (Demokracja Bezpośrednia)
   
   // Stan dla referendum lokalnego
@@ -774,9 +820,9 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody>
-                      {scope === 'local' ? localHistoryData.map((item, idx) => (
+                      {scope === 'local' ? (showAllLocalHistory ? localHistoryData : localHistoryData.slice(0, LOCAL_HISTORY_PAGE)).map((item, idx) => (
                         <tr key={idx} className={`border-b ${idx % 2 !== 0 ? 'bg-gray-50' : ''}`}>
-                          <td className="px-4 py-2">{item.lp}.</td>
+                          <td className="px-4 py-2">{idx + 1}.</td>
                           <td className="px-4 py-2 font-medium text-gray-900">{item.miejsce}</td>
                           <td className="px-4 py-2">{item.data}</td>
                           <td className="px-4 py-2">{item.przedmiot}</td>
@@ -800,6 +846,16 @@ export default function App() {
                     </tbody>
                   </table>
                 </div>
+                {scope === 'local' && localHistoryData.length > LOCAL_HISTORY_PAGE && (
+                  <div className="flex justify-center border-t border-gray-200 bg-gray-50 px-4 py-3">
+                    <button
+                      onClick={() => setShowAllLocalHistory(!showAllLocalHistory)}
+                      className="text-sm font-semibold text-red-600 hover:text-red-700 hover:underline"
+                    >
+                      {showAllLocalHistory ? 'Pokaż mniej' : `Pokaż więcej (${localHistoryData.length - LOCAL_HISTORY_PAGE})`}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
